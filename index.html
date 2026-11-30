@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>joblessly.ai</title>
+  <style>
+    :root {
+      --bg: #f0e9e9;
+      --fg: #d2daf6;
+      --accent: #2b2995;
+      --muted: #888;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", monospace, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Full-Screen Intro Overlay */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      z-index: 100;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #intro-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #intro-screen h1 {
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    .enter-btn {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .enter-btn:hover { transform: scale(1.04); }
+
+    /* Main Portfolio & Metrics Content */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+    header { margin-bottom: 3rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 4rem;
+    }
+    .card-link {
+      display: block;
+      background: #171717;
+      border: 1px solid #2a2a2a;
+      padding: 1.5rem;
+      border-radius: 10px;
+      color: var(--fg);
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card-link h3 { margin-bottom: 0.4rem; color: var(--accent); }
+    .card-link p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Tableau Section */
+    .tableau-section h2 { margin-bottom: 0.5rem; }
+    .tableau-section p { color: var(--muted); margin-bottom: 1.5rem; }
+    .tableau-wrapper {
+      background: #171717;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      min-height: 550px;
+      padding: 1rem;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro Screen -->
+  <section id="intro-screen">
+    <h1>please I am in need of a job</h1>
+    <button class="enter-btn" id="enter-btn">See why you should hire me →</button>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+    <header>
+      <span class="badge" id="source-badge">Source: Direct</span>
+      <h2>Hi, I'm Florence.</h2>
+      <p style="color: var(--muted); max-width: 600px;">
+        Marketing, Economics, IS &amp; AI @ SFSU. You probably found this via a QR code around San Francisco—here is my work, plus live telemetry on how well this guerilla job search is performing.
+      </p>
+    </header>
+
+    <section class="links-grid">
+      <a href="/resume.pdf" target="_blank" class="card-link" data-track="click_resume">
+        <h3>Resume →</h3>
+        <p>Experience in Data Analytics, Product Ops, and AI workflows.</p>
+      </a>
+      <a href="#projects" class="card-link" data-track="click_projects">
+        <h3>Projects →</h3>
+        <p>AI meal planners, marketing analytics, and Python/SQL builds.</p>
+      </a>
+      <a href="https://linkedin.com" target="_blank" class="card-link" data-track="click_linkedin">
+        <h3>LinkedIn →</h3>
+        <p>Connect directly or send over an open role.</p>
+      </a>
+    </section>
+
+    <section class="tableau-section">
+      <h2>Live Guerilla Campaign Telemetry</h2>
+      <p>Real-time scan counts, QR placement performance, and click-through rates powered by Tableau.</p>
+      <div class="tableau-wrapper">
+        <!-- PASTE YOUR TABLEAU PUBLIC EMBED CODE HERE -->
+        <p style="color: var(--muted); text-align: center; padding-top: 220px;">
+          [Tableau Public Interactive Dashboard Embed Goes Here]
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 1. Capture QR Location Parameter (?loc=...)
+    const params = new URLSearchParams(window.location.search);
+    const qrLocation = params.get("loc") || "direct";
+    document.getElementById("source-badge").textContent = `Detected QR Location: ${qrLocation}`;
+
+    // Replace with your Google Apps Script Web App URL
+    const TRACKING_ENDPOINT = "YOUR_GOOGLE_APPS_SCRIPT_WEBHOOK_URL";
+
+    function logEvent(eventType) {
+      if (!TRACKING_ENDPOINT.startsWith("http")) return;
+      fetch(TRACKING_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          timestamp: new Date().toISOString(),
+          location: qrLocation,
+          event: eventType,
+          userAgent: navigator.userAgent
+        })
+      }).catch(() => {});
+    }
+
+    // 2. Log initial page scan/visit
+    logEvent("page_view");
+
+    // 3. Handle Intro Splash Dismiss
+    document.getElementById("enter-btn").addEventListener("click", () => {
+      document.getElementById("intro-screen").classList.add("hidden");
+      logEvent("dismiss_intro");
+    });
+
+    // 4. Track outbound/portfolio link clicks
+    document.querySelectorAll("[data-track]").forEach((el) => {
+      el.addEventListener("click", () => {
+        logEvent(el.getAttribute("data-track"));
+      });
+    });
+  </script>
+</body>
+</html>
