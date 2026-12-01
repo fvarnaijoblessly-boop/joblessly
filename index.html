@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg: #f0e9e9;
-      --fg: #d2daf6;
+      --fg: #041654;
       --accent: #2b2995;
       --muted: #888;
     }
@@ -113,7 +113,7 @@
 
   <!-- Intro Screen -->
   <section id="intro-screen">
-    <h1>please I am in need of a job</h1>
+    <h1>Please, I am in need of a job.</h1>
     <button class="enter-btn" id="enter-btn">See why you should hire me →</button>
   </section>
 
@@ -123,27 +123,27 @@
       <span class="badge" id="source-badge">Source: Direct</span>
       <h2>Hi, I'm Florence.</h2>
       <p style="color: var(--muted); max-width: 600px;">
-        Marketing, Economics, IS &amp; AI @ SFSU. You probably found this via a QR code around San Francisco—here is my work, plus live telemetry on how well this guerilla job search is performing.
+        I just graduated from SFSU with a major in Business Administration and 3 minors in Economics, IS &amp; AI. You probably found this via a QR code around San Francisco—here is my work, plus live data on how this project is performing.
       </p>
     </header>
 
     <section class="links-grid">
-      <a href="/resume.pdf" target="_blank" class="card-link" data-track="click_resume">
+      <a href="Florence Varnai Resume.pdf" target="_blank" class="card-link" data-track="click_resume">
         <h3>Resume →</h3>
-        <p>Experience in Data Analytics, Product Ops, and AI workflows.</p>
+        <p>Experience in Data Analytics, Administration, Product Ops, and AI workflows.</p>
       </a>
       <a href="#projects" class="card-link" data-track="click_projects">
         <h3>Projects →</h3>
-        <p>AI meal planners, marketing analytics, and Python/SQL builds.</p>
+        <p>AI meal planner.</p>
       </a>
-      <a href="https://linkedin.com" target="_blank" class="card-link" data-track="click_linkedin">
+      <a href="https://www.linkedin.com/in/florence-varnai-bb7177260/" target="_blank" class="card-link" data-track="click_linkedin">
         <h3>LinkedIn →</h3>
-        <p>Connect directly or send over an open role.</p>
+        <p>Connect directly or send over an open role! Or both!</p>
       </a>
     </section>
 
     <section class="tableau-section">
-      <h2>Live Guerilla Campaign Telemetry</h2>
+      <h2>Live Joblessly Project Data</h2>
       <p>Real-time scan counts, QR placement performance, and click-through rates powered by Tableau.</p>
       <div class="tableau-wrapper">
         <!-- PASTE YOUR TABLEAU PUBLIC EMBED CODE HERE -->
@@ -161,7 +161,7 @@
     document.getElementById("source-badge").textContent = `Detected QR Location: ${qrLocation}`;
 
     // Replace with your Google Apps Script Web App URL
-    const TRACKING_ENDPOINT = "YOUR_GOOGLE_APPS_SCRIPT_WEBHOOK_URL";
+    const TRACKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbzsRuUlXI-fJcwX9M3shFl0JI--9pC4FgMvSuBF2PLPgdyX_trSq-zCOIV6gne_9iDe/exec";
 
     function logEvent(eventType) {
       if (!TRACKING_ENDPOINT.startsWith("http")) return;
