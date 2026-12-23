@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>joblessly.ai</title>
+  <title>joblessly.org</title>
+
+  <!-- Loads the exact same font on iPhone, Android, Mac, and Windows -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
     :root {
       --bg: #f0e9e9;
@@ -11,11 +20,17 @@
       --accent: #2b2995;
       --muted: #2e2548;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
     body {
       background: var(--bg);
       color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", monospace, sans-serif;
       line-height: 1.6;
     }
 
@@ -40,9 +55,10 @@
     }
     #intro-screen h1 {
       font-size: clamp(2rem, 6vw, 4.5rem);
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -0.03em;
       margin-bottom: 1.5rem;
+      max-width: 900px;
     }
     .enter-btn {
       background: var(--accent);
@@ -55,7 +71,9 @@
       cursor: pointer;
       transition: transform 0.15s ease;
     }
-    .enter-btn:hover { transform: scale(1.04); }
+    .enter-btn:hover {
+      transform: scale(1.04);
+    }
 
     /* Main Portfolio & Metrics Content */
     main {
@@ -63,7 +81,9 @@
       margin: 0 auto;
       padding: 4rem 1.5rem;
     }
-    header { margin-bottom: 3rem; }
+    header {
+      margin-bottom: 3rem;
+    }
     .badge {
       display: inline-block;
       font-size: 0.8rem;
@@ -93,12 +113,23 @@
       border-color: var(--accent);
       transform: translateY(-2px);
     }
-    .card-link h3 { margin-bottom: 0.4rem; color: var(--accent); }
-    .card-link p { font-size: 0.9rem; color: var(--muted); }
+    .card-link h3 {
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+    .card-link p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
 
     /* Tableau Section */
-    .tableau-section h2 { margin-bottom: 0.5rem; }
-    .tableau-section p { color: var(--muted); margin-bottom: 1.5rem; }
+    .tableau-section h2 {
+      margin-bottom: 0.5rem;
+    }
+    .tableau-section p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
     .tableau-wrapper {
       background: #171717;
       border: 1px solid #2a2a2a;
@@ -107,13 +138,51 @@
       padding: 1rem;
       overflow: hidden;
     }
+
+    /* Peeking Cartoon Mascots (drop pigeon.png / emu.png / dachshund.png / owl.png next to index.html) */
+    .mascot {
+      display: none;
+      position: fixed;
+      bottom: -160px;
+      right: 20px;
+      width: 130px;
+      z-index: 999;
+      pointer-events: none;
+    }
+    body.mascot-pigeon #mascot-pigeon,
+    body.mascot-emu #mascot-emu,
+    body.mascot-dachshund #mascot-dachshund,
+    body.mascot-owl #mascot-owl {
+      display: block;
+      animation: peek-in-out 7s ease-in-out infinite;
+    }
+    @keyframes peek-in-out {
+      0%, 15% {
+        bottom: -160px;
+        transform: rotate(0deg);
+      }
+      25%, 55% {
+        bottom: -8px;
+        transform: rotate(-4deg);
+      }
+      65%, 100% {
+        bottom: -160px;
+        transform: rotate(0deg);
+      }
+    }
   </style>
 </head>
 <body>
 
+  <!-- Optional Cartoon Mascot Images (add these PNG files to your repo when ready) -->
+  <img id="mascot-pigeon" class="mascot" src="pigeon.png" alt="Product Pigeon" />
+  <img id="mascot-emu" class="mascot" src="emu.png" alt="Executive Emu" />
+  <img id="mascot-dachshund" class="mascot" src="dachshund.png" alt="Developer Dachshund" />
+  <img id="mascot-owl" class="mascot" src="owl.png" alt="Operations Owl" />
+
   <!-- Intro Screen -->
   <section id="intro-screen">
-    <h1>Please, I am in need of a job.</h1>
+    <h1 id="landing-title">Please, I am in need of a job.</h1>
     <button class="enter-btn" id="enter-btn">See why you should hire me →</button>
   </section>
 
@@ -128,15 +197,19 @@
     </header>
 
     <section class="links-grid">
-      <a href="Florence Varnai Resume.pdf" target="_blank" class="card-link" data-track="click_resume">
+      <a href="Florence Varnai Resume.pdf" target="_blank" rel="noopener noreferrer" class="card-link" data-track="click_resume">
         <h3>Resume →</h3>
         <p>Experience in Data Analytics, Administration, Product Ops, and AI workflows.</p>
       </a>
-      <a href="https://meal-planner-yz6hyrflwf5tbigqjwoxzh.streamlit.app/" target="_blank" class="card-link" data-track="click_projects">
-        <h3>Projects →</h3>
-        <p>AI meal planner.</p>
+      <a href="https://meal-planner-yz6hyrflwf5tbigqjwoxzh.streamlit.app/" target="_blank" rel="noopener noreferrer" class="card-link" data-track="click_projects">
+        <h3>AI Meal Planner →</h3>
+        <p>7-day meal planner built with Python, Gemini 3.5 Flash-Lite, Pydantic &amp; Streamlit.</p>
       </a>
-      <a href="https://www.linkedin.com/in/florence-varnai-bb7177260/" target="_blank" class="card-link" data-track="click_linkedin">
+      <a href="https://github.com/fvarnaijoblessly-boop/Meal-Planner" target="_blank" rel="noopener noreferrer" class="card-link" data-track="click_github">
+        <h3>GitHub Code →</h3>
+        <p>Inspect the source code, Pydantic schemas, and project documentation.</p>
+      </a>
+      <a href="https://www.linkedin.com/in/florence-varnai-bb7177260/" target="_blank" rel="noopener noreferrer" class="card-link" data-track="click_linkedin">
         <h3>LinkedIn →</h3>
         <p>Connect directly or send over an open role! Or both!</p>
       </a>
@@ -146,20 +219,73 @@
       <h2>Live Joblessly Project Data</h2>
       <p>Real-time scan counts, QR placement performance, and click-through rates powered by Tableau.</p>
       <div class="tableau-wrapper">
-        <!-- PASTE YOUR TABLEAU PUBLIC EMBED CODE HERE -->
-        <div class='tableauPlaceholder' id='viz1797647790317' style='position: relative'><noscript><a href='#'><img alt='Dashboard 1 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Jo&#47;JoblesslyTracking&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='JoblesslyTracking&#47;Dashboard1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Jo&#47;JoblesslyTracking&#47;Dashboard1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1797647790317');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.minWidth='1000px';vizElement.style.maxWidth='3200px';vizElement.style.width='100%';vizElement.style.minHeight='127px';vizElement.style.maxHeight='927px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.minWidth='1000px';vizElement.style.maxWidth='3200px';vizElement.style.width='100%';vizElement.style.minHeight='127px';vizElement.style.maxHeight='927px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else { vizElement.style.width='100%';vizElement.style.height='1027px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+        <div class='tableauPlaceholder' id='viz1797647790317' style='position: relative'><noscript><a href='#'><img alt='Dashboard 1 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Jo&#47;JoblesslyTracking&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='JoblesslyTracking&#47;Dashboard1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Jo&#47;JoblesslyTracking&#47;Dashboard1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>
+        <script type='text/javascript'>
+          var divElement = document.getElementById('viz1797647790317');
+          var vizElement = divElement.getElementsByTagName('object')[0];
+          if (divElement.offsetWidth > 800) {
+            vizElement.style.minWidth = '1000px'; vizElement.style.maxWidth = '3200px'; vizElement.style.width = '100%'; vizElement.style.minHeight = '127px'; vizElement.style.maxHeight = '927px'; vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px';
+          } else if (divElement.offsetWidth > 500) {
+            vizElement.style.minWidth = '1000px'; vizElement.style.maxWidth = '3200px'; vizElement.style.width = '100%'; vizElement.style.minHeight = '127px'; vizElement.style.maxHeight = '927px'; vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px';
+          } else {
+            vizElement.style.width = '100%'; vizElement.style.height = '1027px';
+          }
+          var scriptElement = document.createElement('script');
+          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+          vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        </script>
       </div>
     </section>
   </main>
 
   <script>
-    // 1. Capture QR Location Parameter (?loc=...)
+    // 1. Capture QR parameters (?persona=...&loc=...)
     const params = new URLSearchParams(window.location.search);
-    const qrLocation = params.get("loc") || "direct";
-    document.getElementById("source-badge").textContent = `Detected QR Location: ${qrLocation}`;
+    const persona = (params.get("persona") || "").toLowerCase();
+    const rawLoc = params.get("loc") || "direct";
 
-    // Replace with your Google Apps Script Web App URL
-    const TRACKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbzsRuUlXI-fJcwX9M3shFl0JI--9pC4FgMvSuBF2PLPgdyX_trSq-zCOIV6gne_9iDe/exec";
+    function formatLocation(slug) {
+      if (!slug || slug.toLowerCase() === "direct") return "Direct";
+      return slug
+        .replace(/[-_]+/g, " ")
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+    }
+
+    const prettyLoc = formatLocation(rawLoc);
+
+    // 2. Random titles (used when there is no specific animal persona)
+    const randomTitles = [
+      "Please, I am in need of a job.",
+      "I have been wandering joblessly around SF.",
+    ];
+
+    // 3. Animal Persona Config
+    const personaConfig = {
+      pigeon: { title: "Product Pigeon", bodyClass: "mascot-pigeon" },
+      emu: { title: "Executive Emu", bodyClass: "mascot-emu" },
+      dachshund: { title: "Developer Dachshund", bodyClass: "mascot-dachshund" },
+      owl: { title: "Operations Owl", bodyClass: "mascot-owl" }
+    };
+
+    const landingTitle = document.getElementById("landing-title");
+    const sourceBadge = document.getElementById("source-badge");
+
+    if (persona && personaConfig[persona]) {
+      const cfg = personaConfig[persona];
+      landingTitle.textContent = cfg.title;
+      document.body.classList.add(cfg.bodyClass);
+      sourceBadge.textContent =
+        prettyLoc !== "Direct" ? `${cfg.title} • ${prettyLoc}` : `Found via: ${cfg.title}`;
+    } else {
+      landingTitle.textContent =
+        randomTitles[Math.floor(Math.random() * randomTitles.length)];
+      sourceBadge.textContent =
+        prettyLoc !== "Direct" ? `Detected QR Location: ${prettyLoc}` : "Source: Direct";
+    }
+
+    // 4. Google Sheets Tracking Endpoint
+    const TRACKING_ENDPOINT =
+      "https://script.google.com/macros/s/AKfycbzsRuUlXI-fJcwX9M3shFl0JI--9pC4FgMvSuBF2PLPgdyX_trSq-zCOIV6gne_9iDe/exec";
 
     function logEvent(eventType) {
       if (!TRACKING_ENDPOINT.startsWith("http")) return;
@@ -169,23 +295,44 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           timestamp: new Date().toISOString(),
-          location: qrLocation,
+          location: persona ? `${persona} - ${rawLoc}` : rawLoc,
           event: eventType,
           userAgent: navigator.userAgent
         })
       }).catch(() => {});
     }
 
-    // 2. Log initial page scan/visit
     logEvent("page_view");
 
-    // 3. Handle Intro Splash Dismiss
-    document.getElementById("enter-btn").addEventListener("click", () => {
-      document.getElementById("intro-screen").classList.add("hidden");
+    // 5. Intro Splash + Back Button Support
+    const introScreen = document.getElementById("intro-screen");
+    const enterBtn = document.getElementById("enter-btn");
+
+    function showLanding() {
+      introScreen.classList.remove("hidden");
+    }
+
+    function showMain(pushHistory = true) {
+      introScreen.classList.add("hidden");
+      if (pushHistory) {
+        history.pushState({ view: "main" }, "", "#portfolio");
+      }
+    }
+
+    enterBtn.addEventListener("click", () => {
+      showMain(true);
       logEvent("dismiss_intro");
     });
 
-    // 4. Track outbound/portfolio link clicks
+    window.addEventListener("popstate", (event) => {
+      if (event.state && event.state.view === "main") {
+        showMain(false);
+      } else {
+        showLanding();
+      }
+    });
+
+    // 6. Track outbound/portfolio link clicks
     document.querySelectorAll("[data-track]").forEach((el) => {
       el.addEventListener("click", () => {
         logEvent(el.getAttribute("data-track"));
@@ -194,13 +341,3 @@
   </script>
 </body>
 </html>
-<div class="project-card">
-  <h3>AI 7-Day Meal Planner</h3>
-  <p>
-    Interactive web app generating personalized 7-day meal plans (21 meals),
-    budget-aware itemized grocery lists grouped by store, and full macro breakdowns.
-    Built with Python, Gemini 3.5 Flash-Lite, Pydantic, and Streamlit.
-  </p>
-  <a href="YOUR_STREAMLIT_APP_URL" target="_blank">Live App</a> |
-  <a href="https://github.com/fvarnaijoblessly-boop/Meal-Planner" target="_blank">GitHub Code</a>
-</div>
