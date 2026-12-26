@@ -3,196 +3,217 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>joblessly.org</title>
+  <title>Florence Varnai — Joblessly</title>
 
-  <!-- Loads the exact same font on iPhone, Android, Mac, and Windows -->
+  <!-- Google Font: Inter for identical typography across iOS, Android, Mac, and Windows -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
   <style>
     :root {
-      --bg: #f0e9e9;
-      --fg: #041654;
-      --accent: #2b2995;
-      --muted: #2e2548;
+      --bg: #fdfbf7;
+      --surface: #ffffff;
+      --text: #1a1a1a;
+      --muted: #5c5c5c;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e5e7eb;
+      --badge-bg: #eff6ff;
+      --badge-text: #1e40af;
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Space Grotesk", sans-serif;
     }
 
-    body {
-      background: var(--bg);
-      color: var(--fg);
+    html, body {
+      font-family: var(--font-main);
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Full-Screen Intro Overlay */
+    button, input, textarea, select {
+      font-family: var(--font-main);
+    }
+
+    /* ---------------- Landing / Intro Screen ---------------- */
     #intro-screen {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       text-align: center;
       padding: 2rem;
-      z-index: 100;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
-    #intro-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    #intro-screen h1 {
-      font-size: clamp(2rem, 6vw, 4.5rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-      max-width: 900px;
-    }
-    .enter-btn {
-      background: var(--accent);
-      color: #c7caec;
-      border: none;
-      padding: 0.9rem 2rem;
-      font-size: 1rem;
-      font-weight: 700;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    .enter-btn:hover {
-      transform: scale(1.04);
+      gap: 1.25rem;
     }
 
-    /* Main Portfolio & Metrics Content */
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 4rem 1.5rem;
+    #intro-screen h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      max-width: 720px;
     }
-    header {
-      margin-bottom: 3rem;
+
+    #intro-screen p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 520px;
     }
-    .badge {
-      display: inline-block;
-      font-size: 0.8rem;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 0.2rem 0.6rem;
+
+    #enter-btn {
+      margin-top: 0.5rem;
+      padding: 0.9rem 1.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: var(--accent);
+      border: none;
       border-radius: 999px;
-      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
     }
-    .links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-bottom: 4rem;
-    }
-    .card-link {
-      display: block;
-      background: #a6a7b0;
-      border: 1px solid #9f9fb2;
-      padding: 1.5rem;
-      border-radius: 10px;
-      color: var(--fg);
-      text-decoration: none;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .card-link:hover {
-      border-color: var(--accent);
+
+    #enter-btn:hover {
+      background-color: var(--accent-hover);
       transform: translateY(-2px);
     }
-    .card-link h3 {
-      margin-bottom: 0.4rem;
-      color: var(--accent);
-    }
-    .card-link p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
 
-    /* Tableau Section */
-    .tableau-section h2 {
-      margin-bottom: 0.5rem;
-    }
-    .tableau-section p {
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-    }
-    .tableau-wrapper {
-      background: #171717;
-      border: 1px solid #2a2a2a;
-      border-radius: 10px;
-      min-height: 550px;
-      padding: 1rem;
-      overflow: hidden;
-    }
-
-    /* Peeking Cartoon Mascots (drop pigeon.png / emu.png / dachshund.png / owl.png next to index.html) */
-    .mascot {
+    /* ---------------- Main Content ---------------- */
+    main {
       display: none;
-      position: fixed;
-      bottom: -160px;
-      right: 20px;
-      width: 130px;
-      z-index: 999;
-      pointer-events: none;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
     }
-    body.mascot-pigeon #mascot-pigeon,
-    body.mascot-emu #mascot-emu,
-    body.mascot-dachshund #mascot-dachshund,
-    body.mascot-owl #mascot-owl {
+
+    body.show-main #intro-screen {
+      display: none;
+    }
+
+    body.show-main main {
       display: block;
-      animation: peek-in-out 7s ease-in-out infinite;
     }
-    @keyframes peek-in-out {
-      0%, 15% {
-        bottom: -160px;
-        transform: rotate(0deg);
-      }
-      25%, 55% {
-        bottom: -8px;
-        transform: rotate(-4deg);
-      }
-      65%, 100% {
-        bottom: -160px;
-        transform: rotate(0deg);
-      }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+      padding: 0;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    header h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    header p {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 1.05rem;
+    }
+
+    /* ---------------- Links / Cards Grid ---------------- */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-link:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-link h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+
+    .card-link p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
 
-  <!-- Optional Cartoon Mascot Images (add these PNG files to your repo when ready) -->
-  <img id="mascot-pigeon" class="mascot" src="pigeon.png" alt="Product Pigeon" />
-  <img id="mascot-emu" class="mascot" src="emu.png" alt="Executive Emu" />
-  <img id="mascot-dachshund" class="mascot" src="dachshund.png" alt="Developer Dachshund" />
-  <img id="mascot-owl" class="mascot" src="owl.png" alt="Operations Owl" />
-
-  <!-- Intro Screen -->
+  <!-- Landing / Intro Screen -->
   <section id="intro-screen">
-    <h1 id="landing-title">Please, I am in need of a job.</h1>
-    <button class="enter-btn" id="enter-btn">See why you should hire me →</button>
+    <h1>Please, I am in need of a job.</h1>
+    <p>Recent SFSU grad in Business Administration (Economics, IS &amp; AI minors) looking for full-time roles in San Francisco.</p>
+    <button id="enter-btn" type="button">see why you should hire me →</button>
   </section>
 
   <!-- Main Content -->
-  <main>
+  <main id="main-content">
+    <button id="back-btn" class="back-link" type="button">← Back</button>
+
     <header>
       <span class="badge" id="source-badge">Source: Direct</span>
       <h2>Hi, I'm Florence.</h2>
-      <p style="color: var(--muted); max-width: 600px;">
-        I just graduated from SFSU with a major in Business Administration and 3 minors in Economics, IS &amp; AI. You probably found this via a QR code around San Francisco—here is my work, plus live data on how this project is performing.
+      <p>
+        I just graduated from SFSU with a major in Business Administration and 3 minors in Economics, IS &amp; AI.
+        You probably found this via a QR code around San Francisco. Here is my resume, live projects, and how to reach me.
       </p>
     </header>
 
@@ -201,143 +222,68 @@
         <h3>Resume →</h3>
         <p>Experience in Data Analytics, Administration, Product Ops, and AI workflows.</p>
       </a>
-      <a href="https://meal-planner-yz6hyrflwf5tbigqjwoxzh.streamlit.app/" target="_blank" rel="noopener noreferrer" class="card-link" data-track="click_projects">
+
+      <a href="https://meal-planner-yz6hyrf1wf5tbigqjwoxzh.streamlit.app/" target="_blank" rel="noopener noreferrer" class="card-link" data-track="click_projects">
         <h3>AI Meal Planner →</h3>
-        <p>7-day meal planner built with Python, Gemini 3.5 Flash-Lite, Pydantic &amp; Streamlit.</p>
+        <p>Interactive 7-day meal planner built with Python, Gemini 3.5 Flash-Lite, Pydantic, and Streamlit.</p>
       </a>
+
       <a href="https://github.com/fvarnaijoblessly-boop/Meal-Planner" target="_blank" rel="noopener noreferrer" class="card-link" data-track="click_github">
         <h3>GitHub Code →</h3>
-        <p>Inspect the source code, Pydantic schemas, and project documentation.</p>
-      </a>
-      <a href="https://www.linkedin.com/in/florence-varnai-bb7177260/" target="_blank" rel="noopener noreferrer" class="card-link" data-track="click_linkedin">
-        <h3>LinkedIn →</h3>
-        <p>Connect directly or send over an open role! Or both!</p>
+        <p>Inspect the source code, Pydantic schemas, and architecture docs behind my projects.</p>
       </a>
     </section>
 
-    <section class="tableau-section">
-      <h2>Live Joblessly Project Data</h2>
-      <p>Real-time scan counts, QR placement performance, and click-through rates powered by Tableau.</p>
-      <div class="tableau-wrapper">
-        <div class='tableauPlaceholder' id='viz1797647790317' style='position: relative'><noscript><a href='#'><img alt='Dashboard 1 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Jo&#47;JoblesslyTracking&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='JoblesslyTracking&#47;Dashboard1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Jo&#47;JoblesslyTracking&#47;Dashboard1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>
-        <script type='text/javascript'>
-          var divElement = document.getElementById('viz1797647790317');
-          var vizElement = divElement.getElementsByTagName('object')[0];
-          if (divElement.offsetWidth > 800) {
-            vizElement.style.minWidth = '1000px'; vizElement.style.maxWidth = '3200px'; vizElement.style.width = '100%'; vizElement.style.minHeight = '127px'; vizElement.style.maxHeight = '927px'; vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px';
-          } else if (divElement.offsetWidth > 500) {
-            vizElement.style.minWidth = '1000px'; vizElement.style.maxWidth = '3200px'; vizElement.style.width = '100%'; vizElement.style.minHeight = '127px'; vizElement.style.maxHeight = '927px'; vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px';
-          } else {
-            vizElement.style.width = '100%'; vizElement.style.height = '1027px';
-          }
-          var scriptElement = document.createElement('script');
-          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
-          vizElement.parentNode.insertBefore(scriptElement, vizElement);
-        </script>
-      </div>
-    </section>
+    <footer>
+      <p>&copy; 2026 Florence Varnai · San Francisco, CA</p>
+    </footer>
   </main>
 
   <script>
-    // 1. Capture QR parameters (?persona=...&loc=...)
-    const params = new URLSearchParams(window.location.search);
-    const persona = (params.get("persona") || "").toLowerCase();
-    const rawLoc = params.get("loc") || "direct";
-
-    function formatLocation(slug) {
-      if (!slug || slug.toLowerCase() === "direct") return "Direct";
-      return slug
-        .replace(/[-_]+/g, " ")
-        .replace(/\b\w/g, (c) => c.toUpperCase());
-    }
-
-    const prettyLoc = formatLocation(rawLoc);
-
-    // 2. Random titles (used when there is no specific animal persona)
-    const randomTitles = [
-      "Please, I am in need of a job.",
-      "I have been wandering joblessly around SF.",
-    ];
-
-    // 3. Animal Persona Config
-    const personaConfig = {
-      pigeon: { title: "Product Pigeon", bodyClass: "mascot-pigeon" },
-      emu: { title: "Executive Emu", bodyClass: "mascot-emu" },
-      dachshund: { title: "Developer Dachshund", bodyClass: "mascot-dachshund" },
-      owl: { title: "Operations Owl", bodyClass: "mascot-owl" }
-    };
-
-    const landingTitle = document.getElementById("landing-title");
+    const enterBtn = document.getElementById("enter-btn");
+    const backBtn = document.getElementById("back-btn");
     const sourceBadge = document.getElementById("source-badge");
 
-    if (persona && personaConfig[persona]) {
-      const cfg = personaConfig[persona];
-      landingTitle.textContent = cfg.title;
-      document.body.classList.add(cfg.bodyClass);
-      sourceBadge.textContent =
-        prettyLoc !== "Direct" ? `${cfg.title} • ${prettyLoc}` : `Found via: ${cfg.title}`;
-    } else {
-      landingTitle.textContent =
-        randomTitles[Math.floor(Math.random() * randomTitles.length)];
-      sourceBadge.textContent =
-        prettyLoc !== "Direct" ? `Detected QR Location: ${prettyLoc}` : "Source: Direct";
+    // Detect QR code / URL ?loc= parameter
+    const params = new URLSearchParams(window.location.search);
+    const loc = params.get("loc");
+    if (loc) {
+      sourceBadge.textContent = "Source: " + loc;
     }
 
-    // 4. Google Sheets Tracking Endpoint
-    const TRACKING_ENDPOINT =
-      "https://script.google.com/macros/s/AKfycbzsRuUlXI-fJcwX9M3shFl0JI--9pC4FgMvSuBF2PLPgdyX_trSq-zCOIV6gne_9iDe/exec";
-
-    function logEvent(eventType) {
-      if (!TRACKING_ENDPOINT.startsWith("http")) return;
-      fetch(TRACKING_ENDPOINT, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          timestamp: new Date().toISOString(),
-          location: persona ? `${persona} - ${rawLoc}` : rawLoc,
-          event: eventType,
-          userAgent: navigator.userAgent
-        })
-      }).catch(() => {});
-    }
-
-    logEvent("page_view");
-
-    // 5. Intro Splash + Back Button Support
-    const introScreen = document.getElementById("intro-screen");
-    const enterBtn = document.getElementById("enter-btn");
-
-    function showLanding() {
-      introScreen.classList.remove("hidden");
-    }
-
-    function showMain(pushHistory = true) {
-      introScreen.classList.add("hidden");
-      if (pushHistory) {
-        history.pushState({ view: "main" }, "", "#portfolio");
-      }
-    }
-
-    enterBtn.addEventListener("click", () => {
-      showMain(true);
-      logEvent("dismiss_intro");
-    });
-
-    window.addEventListener("popstate", (event) => {
-      if (event.state && event.state.view === "main") {
-        showMain(false);
+    // Show/hide view based on URL hash so the browser Back button works
+    function syncView() {
+      if (window.location.hash === "#main") {
+        document.body.classList.add("show-main");
+        window.scrollTo({ top: 0, behavior: "instant" });
       } else {
-        showLanding();
+        document.body.classList.remove("show-main");
+      }
+    }
+
+    // Enter main page and push state to browser history
+    enterBtn.addEventListener("click", () => {
+      if (window.location.hash !== "#main") {
+        history.pushState({ view: "main" }, "", "#main");
+      }
+      syncView();
+    });
+
+    // In-page Back button triggers real browser back
+    backBtn.addEventListener("click", () => {
+      if (window.history.length > 1) {
+        history.back();
+      } else {
+        history.replaceState({ view: "intro" }, "", window.location.pathname + window.location.search);
+        syncView();
       }
     });
 
-    // 6. Track outbound/portfolio link clicks
-    document.querySelectorAll("[data-track]").forEach((el) => {
-      el.addEventListener("click", () => {
-        logEvent(el.getAttribute("data-track"));
-      });
-    });
+    // Listen for browser / phone Back & Forward buttons
+    window.addEventListener("popstate", syncView);
+
+    // Run once on initial page load (handles direct #main links or refreshes)
+    syncView();
   </script>
 </body>
 </html>
