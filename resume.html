@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume — Florence Varnai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f0e9e9;
+      --fg: #041654;
+      --accent: #2b2995;
+      --muted: #2e2548;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body, button, a {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Clean Top Bar */
+    .top-bar {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.15s ease;
+    }
+    .back-link:hover { opacity: 0.75; }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .btn {
+      background: var(--accent);
+      color: #c7caec;
+      text-decoration: none;
+      padding: 0.55rem 1.15rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: scale(1.03); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+
+    /* Framed Resume Container */
+    .pdf-container {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto 3rem;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+    .pdf-frame {
+      width: 100%;
+      height: 85vh;
+      min-height: 700px;
+      border: 1px solid #d5d0d8;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(4, 22, 84, 0.08);
+    }
+
+    /* Mobile Fallback Message */
+    .mobile-note {
+      display: none;
+      text-align: center;
+      padding: 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 640px) {
+      .pdf-frame { height: 70vh; min-height: 500px; }
+      .mobile-note { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-bar">
+    <a href="index.html#main" class="back-link">← Back to Portfolio</a>
+    <div class="actions">
+      <a href="Florence Varnai Resume.pdf" target="_blank" class="btn btn-outline">Open Fullscreen</a>
+      <a href="Florence Varnai Resume.pdf" download="Florence_Varnai_Resume.pdf" class="btn">Download PDF ↓</a>
+    </div>
+  </nav>
+
+  <div class="pdf-container">
+    <p class="mobile-note">On mobile? Tap <strong>Download PDF ↓</strong> above for the clearest view.</p>
+    <!-- #toolbar=0&navpanes=0 hides Chrome's dark PDF sidebar & toolbar -->
+    <iframe
+      src="Florence%20Varnai%20Resume.pdf#toolbar=0&navpanes=0&scrollbar=0"
+      class="pdf-frame"
+      title="Florence Varnai Resume"
+    ></iframe>
+  </div>
+
+</body>
+</html>
