@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joblessly Case Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #f0e9e9; --fg: #041654; --accent: #2b2995; --muted: #2e2548; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", sans-serif; background: var(--bg); color: var(--fg); line-height: 1.65; }
+    main { max-width: 780px; margin: 0 auto; padding: 3rem 1.5rem; }
+    a { color: var(--accent); font-weight: 600; }
+    h1 { font-size: 2.2rem; margin: 1rem 0 0.75rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
+    p, li { color: var(--muted); }
+    ul { padding-left: 1.25rem; }
+    .box { background: #a6a7b0; border: 1px solid #9f9fb2; border-radius: 10px; padding: 1.25rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/#main">← Back to joblessly.org</a>
+    <h1>Why I Built joblessly.org</h1>
+    <p>A low-cost SF job-search experiment combining physical QR placements, serverless event logging, and public analytics.</p>
+
+    <h2>Thought Process &amp; Trade-offs</h2>
+    <div class="box">
+      <ul>
+        <li><strong>Domain &amp; hosting:</strong> Chose <code>joblessly.org</code> with GitHub Pages instead of expensive hosting or add-ons.</li>
+        <li><strong>Telemetry:</strong> Logged <code>?loc=</code> scans and link clicks to Google Sheets via Apps Script, then visualized them in Tableau Public.</li>
+        <li><strong>Demo reliability:</strong> Paired the Streamlit meal planner with static notes so visitors understand cold starts.</li>
+      </ul>
+    </div>
+
+    <h2>User &amp; Recruiter Feedback</h2>
+    <div class="box">
+      <p>Replace this block with real quotes, readability/font notes, and QR placement learnings as you collect them.</p>
+    </div>
+  </main>
+</body>
+</html>
