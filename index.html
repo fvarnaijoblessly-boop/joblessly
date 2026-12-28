@@ -207,4 +207,133 @@
         <script type='text/javascript'>
           var divElement = document.getElementById('viz1797647790317');
           var vizElement = divElement.getElementsByTagName('object')[0];
-          if ( divElement.offsetWidth > 800 ) { vizElement.style.
+          if ( divElement.offsetWidth > 800 ) { vizElement.style.minWidth='1000px';vizElement.style.maxWidth='3200px';vizElement.style.width='100%';vizElement.style.minHeight='127px';vizElement.style.maxHeight='927px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.minWidth='1000px';vizElement.style.maxWidth='3200px';vizElement.style.width='100%';vizElement.style.minHeight='127px';vizElement.style.maxHeight='927px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else { vizElement.style.width='100%';vizElement.style.height='1027px';}
+          var scriptElement = document.createElement('script');
+          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+          vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        </script>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 1. Capture QR Location Parameter (?loc=...)
+    const params = new URLSearchParams(window.location.search);
+    const qrLocation = params.get("loc") || "direct";
+    document.getElementById("source-badge").textContent = `Detected QR Location: ${qrLocation}`;
+
+    // Google Apps Script Web App URL
+    const TRACKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbzsRuUlXI-fJcwX9M3shFl0JI--9pC4FgMvSuBF2PLPgdyX_trSq-zCOIV6gne_9iDe/exec";
+
+    function logEvent(eventType) {
+      if (!TRACKING_ENDPOINT.startsWith("http")) return;
+      fetch(TRACKING_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          timestamp: new Date().toISOString(),
+          location: qrLocation,
+          event: eventType,
+          userAgent: navigator.userAgent
+        })
+      }).catch(() => {});
+    }
+
+    // 2. Log initial page scan/visit
+    logEvent("page_view");
+
+    // 3. Handle Intro Splash Dismiss & Browser Back Button
+    const introScreen = document.getElementById("intro-screen");
+
+    function syncIntroView() {
+      if (window.location.hash === "#main") {
+        introScreen.classList.add("hidden");
+      } else {
+        introScreen.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("enter-btn").addEventListener("click", () => {
+      if (window.location.hash !== "#main") {
+        history.pushState({ view: "main" }, "", "#main");
+      }
+      syncIntroView();
+      logEvent("dismiss_intro");
+    });
+
+    window.addEventListener("popstate", syncIntroView);
+    syncIntroView();
+
+    // 4. Track outbound/portfolio link clicks
+    document.querySelectorAll("[data-track]").forEach((el) => {
+      el.addEventListener("click", () => {
+        logEvent(el.getAttribute("data-track"));
+      });
+    });
+
+    // 5. Share & Copy Link Buttons
+    const SHARE_URL = "https://joblessly.org";
+
+    function fallbackCopy(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+    }
+
+    async function copyJoblesslyLink(btn) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(SHARE_URL);
+        } else {
+          fallbackCopy(SHARE_URL);
+        }
+        if (btn) {
+          const oldText = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = oldText; }, 2000);
+        }
+      } catch (err) {
+        fallbackCopy(SHARE_URL);
+        alert("Link copied: " + SHARE_URL);
+      }
+    }
+
+    const shareBtn = document.getElementById("native-share-btn");
+    const copyBtn = document.getElementById("copy-link-btn");
+
+    if (shareBtn) {
+      shareBtn.addEventListener("click", async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "joblessly.org",
+              text: "Please, I am in need of a job — check out my portfolio and live QR metrics.",
+              url: SHARE_URL
+            });
+            logEvent("click_share_native");
+          } catch (err) {
+            // User canceled the share menu
+          }
+        } else {
+          await copyJoblesslyLink(shareBtn);
+          logEvent("click_share_fallback");
+        }
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        await copyJoblesslyLink(copyBtn);
+        logEvent("click_copy_link");
+      });
+    }
+  </script>
+</body>
+</html>
