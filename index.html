@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta property="og:url" content="[https://joblessly.org/](https://joblessly.org/)" />
+  <meta property="og:url" content="https://joblessly.org/" />
   <meta property="og:description" content="Portfolio, resume, AI projects, and live QR campaign metrics from around San Francisco." />
   <meta property="og:title" content="joblessly.org — Please I Am in Need of a Job" />
   <meta name="description" content="Florence Varnai's interactive job-search portfolio featuring SF QR campaign telemetry, Tableau dashboards, and AI projects." />
@@ -119,6 +119,8 @@
       box-shadow: 0 10px 30px rgba(4, 22, 84, 0.08);
       overflow: hidden;
     }
+
+    /* Share Bar (Top Right) */
     .share-bar {
       position: fixed;
       top: 1rem;
@@ -128,24 +130,24 @@
       gap: 0.4rem;
       margin: 0;
       z-index: 50;
-}
-.share-btn {
-  background: var(--surface, #9f9fb2);
-  color: var(--fg, #f5f5f5);
-  border: 1px solid var(--border, #9f9fb2);
-  padding: 0.35rem 0.65rem;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  line-height: 1.2;
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color 0.2s ease, transform 0.15s ease;
-}
-.share-btn:hover {
-  border-color: var(--accent, #00ff88);
-  transform: translateY(-1px);
-}
+    }
+    .share-btn {
+      background: #9f9fb2;
+      color: var(--fg);
+      border: 1px solid #8f8fa6;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .share-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 <body>
@@ -153,23 +155,26 @@
   <!-- Intro Screen -->
   <section id="intro-screen">
     <h1>I would love a job.</h1>
-    <button class="enter-btn" id="enter-btn">See why you should hire me →</button>
+    <button class="enter-btn" id="enter-btn" type="button">See why you should hire me →</button>
   </section>
 
   <!-- Main Content -->
   <main>
     <section class="share-bar">
-  <button id="native-share-btn" class="share-btn">Share this page</button>
-  <button id="copy-link-btn" class="share-btn">Copy link</button>
-  <a class="share-btn" target="_blank" rel="noopener"
-     href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjoblessly.org">
-     Share on LinkedIn
-  </a>
-  <a class="share-btn" target="_blank" rel="noopener"
-     href="https://twitter.com/intent/tweet?text=Check%20out%20this%20creative%20SF%20job%20hunt%3A&url=https%3A%2F%2Fjoblessly.org">
-     Share on X
-  </a>
-</section>
+      <button id="native-share-btn" class="share-btn" type="button">Share this page</button>
+      <button id="copy-link-btn" class="share-btn" type="button">Copy link</button>
+      <a class="share-btn" target="_blank" rel="noopener"
+         href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjoblessly.org"
+         data-track="click_share_linkedin">
+         Share on LinkedIn
+      </a>
+      <a class="share-btn" target="_blank" rel="noopener"
+         href="https://twitter.com/intent/tweet?text=Check%20out%20this%20creative%20SF%20job%20hunt%3A&url=https%3A%2F%2Fjoblessly.org"
+         data-track="click_share_x">
+         Share on X
+      </a>
+    </section>
+
     <header>
       <span class="badge" id="source-badge">Source: Direct</span>
       <h2>Hi, my name is Florence.</h2>
@@ -183,11 +188,11 @@
         <h3>Resume →</h3>
         <p>Experience in Data Analytics, Administration, Product Ops, and AI workflows.</p>
       </a>
-      <a href="https://meal-planner-yz6hyrflwf5tbigqjwoxzh.streamlit.app/" target="_blank" class="card-link" data-track="click_projects">
+      <a href="https://meal-planner-yz6hyrflwf5tbigqjwoxzh.streamlit.app/" target="_blank" rel="noopener" class="card-link" data-track="click_projects">
         <h3>Projects →</h3>
         <p>AI meal planner.</p>
       </a>
-      <a href="https://www.linkedin.com/in/florence-varnai-bb7177260/" target="_blank" class="card-link" data-track="click_linkedin">
+      <a href="https://www.linkedin.com/in/florence-varnai-bb7177260/" target="_blank" rel="noopener" class="card-link" data-track="click_linkedin">
         <h3>LinkedIn →</h3>
         <p>Connect directly or send over an open role! Or both!</p>
       </a>
@@ -197,67 +202,9 @@
       <h2>Live Joblessly Project Data</h2>
       <p>Real-time scan counts, QR placement performance, and click-through rates powered by Tableau.</p>
       <div class="tableau-wrapper">
-        <!-- PASTE YOUR TABLEAU PUBLIC EMBED CODE HERE -->
-        <div class='tableauPlaceholder' id='viz1797647790317' style='position: relative'><noscript><a href='#'><img alt='Dashboard 1 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Jo&#47;JoblesslyTracking&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='JoblesslyTracking&#47;Dashboard1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Jo&#47;JoblesslyTracking&#47;Dashboard1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1797647790317');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.minWidth='1000px';vizElement.style.maxWidth='3200px';vizElement.style.width='100%';vizElement.style.minHeight='127px';vizElement.style.maxHeight='927px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.minWidth='1000px';vizElement.style.maxWidth='3200px';vizElement.style.width='100%';vizElement.style.minHeight='127px';vizElement.style.maxHeight='927px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else { vizElement.style.width='100%';vizElement.style.height='1027px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    // 1. Capture QR Location Parameter (?loc=...)
-    const params = new URLSearchParams(window.location.search);
-    const qrLocation = params.get("loc") || "direct";
-    document.getElementById("source-badge").textContent = `Detected QR Location: ${qrLocation}`;
-
-    // Replace with your Google Apps Script Web App URL
-    const TRACKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbzsRuUlXI-fJcwX9M3shFl0JI--9pC4FgMvSuBF2PLPgdyX_trSq-zCOIV6gne_9iDe/exec";
-
-    function logEvent(eventType) {
-      if (!TRACKING_ENDPOINT.startsWith("http")) return;
-      fetch(TRACKING_ENDPOINT, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          timestamp: new Date().toISOString(),
-          location: qrLocation,
-          event: eventType,
-          userAgent: navigator.userAgent
-        })
-      }).catch(() => {});
-    }
-
-    // 2. Log initial page scan/visit
-    logEvent("page_view");
-
-    // 3. Handle Intro Splash Dismiss & Browser Back Button
-    const introScreen = document.getElementById("intro-screen");
-
-    function syncIntroView() {
-      if (window.location.hash === "#main") {
-        introScreen.classList.add("hidden");
-      } else {
-        introScreen.classList.remove("hidden");
-      }
-    }
-
-    document.getElementById("enter-btn").addEventListener("click", () => {
-      if (window.location.hash !== "#main") {
-        history.pushState({ view: "main" }, "", "#main");
-      }
-      syncIntroView();
-      logEvent("dismiss_intro");
-    });
-
-    window.addEventListener("popstate", syncIntroView);
-    syncIntroView();
-
-    // 4. Track outbound/portfolio link clicks
-    document.querySelectorAll("[data-track]").forEach((el) => {
-      el.addEventListener("click", () => {
-        logEvent(el.getAttribute("data-track"));
-      });
-    });
-  </script>
-</body>
-</html>
+        <!-- TABLEAU PUBLIC EMBED CODE -->
+        <div class='tableauPlaceholder' id='viz1797647790317' style='position: relative'><noscript><a href='#'><img alt='Dashboard 1 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Jo&#47;JoblesslyTracking&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='JoblesslyTracking&#47;Dashboard1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Jo&#47;JoblesslyTracking&#47;Dashboard1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>
+        <script type='text/javascript'>
+          var divElement = document.getElementById('viz1797647790317');
+          var vizElement = divElement.getElementsByTagName('object')[0];
+          if ( divElement.offsetWidth > 800 ) { vizElement.style.
