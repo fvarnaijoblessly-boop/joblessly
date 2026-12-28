@@ -15,8 +15,10 @@
     a { color: var(--accent); font-weight: 600; }
     h1 { font-size: 2.2rem; margin: 1rem 0 0.75rem; }
     h2 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
+    h3 { font-size: 1rem; margin: 1.25rem 0 0.35rem; color: var(--fg); }
+    h3:first-child { margin-top: 0; }
     p, li { color: var(--muted); }
-    ul { padding-left: 1.25rem; }
+    ul { padding-left: 1.25rem; margin-bottom: 0.75rem; }
     .box { background: #a6a7b0; border: 1px solid #9f9fb2; border-radius: 10px; padding: 1.25rem; margin-top: 1rem; }
   </style>
 </head>
@@ -26,18 +28,59 @@
     <h1>Why I Built joblessly.org</h1>
     <p>A low-cost SF job-search experiment combining physical QR placements, serverless event logging, and public analytics.</p>
 
-    <h2>Thought Process &amp; Trade-offs</h2>
+    <h2>Thought Process &amp; Project Timeline (November 14 – December 28)</h2>
     <div class="box">
+      <h3>Initial Idea</h3>
       <ul>
-        <li><strong>Domain &amp; hosting:</strong> Chose <code>joblessly.org</code> with GitHub Pages instead of expensive hosting or add-ons.</li>
-        <li><strong>Telemetry:</strong> Logged <code>?loc=</code> scans and link clicks to Google Sheets via Apps Script, then visualized them in Tableau Public.</li>
-        <li><strong>Demo reliability:</strong> Paired the Streamlit meal planner with static notes so visitors understand cold starts.</li>
+        <li>Brainstormed ways to stand out in a saturated job market while demonstrating initiative and real-world technical skills outside of school.</li>
+        <li>Came up with <code>joblessly.ai</code>, a web page reachable via QR codes placed across different San Francisco districts.</li>
+        <li>Planned a simple user flow: start with a bold landing page, then transition to a main hub featuring a brief summary, resume, project links, and live campaign data.</li>
+      </ul>
+
+      <h3>Budget Pivoting</h3>
+      <ul>
+        <li>Discovered that registering a <code>.ai</code> domain would cost around $60/year.</li>
+        <li>To keep the project as low-cost as possible as a college student, pivoted to <code>joblessly.org</code> instead.</li>
+      </ul>
+
+      <h3>Domain Setup</h3>
+      <ul>
+        <li>Registered <code>joblessly.org</code> through IONOS and pointed one <code>CNAME</code> record and four <code>A</code> records to GitHub Pages.</li>
+        <li>Adopted a streamlined deployment workflow: editing <code>index.html</code> in VS Code, pushing updates to GitHub, and hard-refreshing the browser to verify live changes.</li>
+      </ul>
+
+      <h3>Data Tracking</h3>
+      <ul>
+        <li>Built a serverless tracking pipeline that logs every QR scan and button click into a Google Sheet via a Google Apps Script Web App endpoint.</li>
+      </ul>
+
+      <h3>Data Visualization</h3>
+      <ul>
+        <li>Connected the Google Sheet to Tableau Public and iterated through multiple chart types to highlight the data clearly.</li>
+        <li>Finalized a donut chart for button clicks, a bubble chart for location scans, and an area chart for daily scan trends.</li>
+        <li>Embedded the live Tableau dashboard directly onto <code>joblessly.org</code>.</li>
+      </ul>
+
+      <h3>Website Polishing</h3>
+      <ul>
+        <li>Walked through the live site from a visitor's perspective to fine-tune usability and layout.</li>
+        <li>Customized <code>index.html</code> with a cohesive color palette, the Inter font, an updated intro headline, browser back-button navigation, and a direct link to the deployed AI Meal Planner Streamlit app.</li>
+        <li>Added top-right share options, embedded the finished resume, and updated the Projects card to include this case study for transparency into the build process and user feedback.</li>
       </ul>
     </div>
 
     <h2>User &amp; Recruiter Feedback</h2>
     <div class="box">
       <p>Replace this block with real quotes, readability/font notes, and QR placement learnings as you collect them.</p>
+    </div>
+
+    <h2>Future Improvements</h2>
+    <div class="box">
+      <ul>
+        <li>Add digital mascots inspired by different San Francisco districts.</li>
+        <li>Randomize the landing page headline from a curated pool of titles.</li>
+        <li>Further improve the design and quality of the Tableau dashboard.</li>
+      </ul>
     </div>
   </main>
 </body>
